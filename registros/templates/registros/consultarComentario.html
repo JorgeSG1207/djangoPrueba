@@ -1,0 +1,49 @@
+
+{% extends "inicio/encabezado.html" %}
+
+{% block titulo %} Comentaios {% endblock %}
+
+{% block imagen%}
+	{%load static%}
+	{% static 'inicio/images/crud.png' %}
+{% endblock%}
+
+	{% block descripcion %}
+    	Contacto <span>DSM</span>
+    {% endblock %}
+
+{% block contenido %}
+    <!-- Contenido Principal-->
+        <!-- Encabezado -->
+        <div class="page-header">
+            <div class="page-title">
+                <h3>Comentarios
+                <small>Lista de Comentarios</small></h3>
+            </div>
+        </div>
+        <!-- /Encabezado -->
+{% endblock %}
+
+{% block contenido2 %}
+<table class="table table-bordered table-czzstriped">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Comentario</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for comentario in comentarios %}
+        <tr>
+            <td>{{ comentario.usuario }}</td>
+            <td>{{ comentario.mensaje }}</td>
+            <td>Editar</td>
+            <td class="text-center">
+            <a href="{%url 'Eliminar' comentario.id%}">Eliminar</a>
+            </td>    
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
